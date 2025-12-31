@@ -32,7 +32,7 @@ async function dbConnect() {
       socketTimeoutMS: 45000, // 45 seconds
     };
 
-    console.log('Initiating new DB connection to:', MONGODB_URI.split('@')[1]);
+    console.log('Initiating new DB connection to:', MONGODB_URI!.split('@')[1]);
     cached.promise = mongoose.connect(MONGODB_URI!, opts).then((mongoose) => {
       console.log('New DB connection established');
       return mongoose;
