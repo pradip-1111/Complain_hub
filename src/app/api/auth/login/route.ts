@@ -20,11 +20,11 @@ export async function POST(req: Request) {
             return NextResponse.json({ success: false, error: 'Invalid credentials' }, { status: 401 });
         }
 
-        const token = await signJWT({ id: user._id, role: user.role, email: user.email, name: user.name });
+        const token = await signJWT({ id: user._id.toString(), role: user.role, email: user.email, name: user.name });
 
         const response = NextResponse.json({
             success: true,
-            data: { id: user._id, name: user.name, email: user.email, role: user.role },
+            data: { id: user._id.toString(), name: user.name, email: user.email, role: user.role },
         });
 
         response.cookies.set('token', token, {

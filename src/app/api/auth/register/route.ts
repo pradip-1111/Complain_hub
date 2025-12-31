@@ -21,7 +21,7 @@ export async function POST(req: Request) {
             role: role || 'user',
         });
 
-        return NextResponse.json({ success: true, data: { id: user._id, name: user.name, email: user.email, role: user.role } }, { status: 201 });
+        return NextResponse.json({ success: true, data: { id: user._id.toString(), name: user.name, email: user.email, role: user.role } }, { status: 201 });
     } catch (error: any) {
         return NextResponse.json({ success: false, error: error.message }, { status: 500 });
     }
